@@ -1,0 +1,64 @@
+KLD LIBRARY SYSTEM  -  PHP + MySQL version (runs on free PHP hosting)
+=====================================================================
+This is the same library system, rewritten in plain PHP, HTML, CSS and JavaScript, so it can run on
+free PHP hosts. No Java, Tomcat or Docker needed.
+
+Needs: PHP 7.4 or newer (8.x is fine) and one MySQL database. Almost every free PHP host has both.
+
+
+A) PUT IT ONLINE (example: InfinityFree, free)
+----------------------------------------------
+1. Go to infinityfree.com -> Sign up -> create a hosting account (pick the free subdomain you like).
+2. In the control panel open "MySQL Databases" -> create a database.
+   Write down: database name, username, password and the MySQL HOST NAME
+   (it is NOT "localhost", it looks like sql123.infinityfree.com).
+3. On your computer open  includes/config.php  in Notepad and fill in:
+      DB_HOST, DB_NAME, DB_USER, DB_PASS      (the 4 values from step 2)
+      BASE_URL   (your site address, e.g. https://kldlibrary.infinityfreeapp.com  - no slash at the end)
+4. Upload everything that is INSIDE this folder into the  htdocs  folder of your hosting
+   (File Manager or FileZilla/FTP). Delete the default index.html first.
+   Make sure includes/ and assets/ come with it.
+5. Open  https://YOUR-SITE/install.php  and click "Install now".
+6. Sign in:  admin@library.com  /  admin123   -> go to My Profile and CHANGE THE PASSWORD.
+7. Delete install.php from the hosting (safety).
+8. Add the KLD logo: save it as  assets/images/kld-logo.png  (download:  https://kld.edu.ph/images/kld/kldlogo.png )
+   and upload it to assets/images/ on the hosting.
+
+Your classmates can do the same with their own free account. Other free PHP hosts work the same way
+(upload to the public folder, create MySQL, edit config.php, run install.php).
+
+
+B) TEST ON YOUR OWN PC FIRST (XAMPP)
+------------------------------------
+1. Install XAMPP, start Apache and MySQL.
+2. Open http://localhost/phpmyadmin -> New -> create a database named  library_db.
+3. Copy this folder to  C:\xampp\htdocs\kld-library  (config.php already uses root / no password).
+4. Open http://localhost/kld-library/install.php -> Install now.
+
+
+WHAT TO KNOW
+------------
+* Email (forgot password, reminders): free hosts often block PHP mail() (InfinityFree reportedly does).
+  FIX: make a free account at brevo.com, verify your sender email, create an API key, then put the key in
+  BREVO_API_KEY and the verified email in MAIL_FROM (includes/config.php). Emails then go out through the web, not the host.
+  (Brevo's free limits may change; check their page. Emails can land in spam the first time.)
+  Without it, the system still works:
+  - Forgot password: the librarian opens Users -> Edit -> "Set a new temporary password"; it is shown once on screen.
+  - Add User shows the temporary password on screen if the email could not be sent.
+  - "Send reminders now" will say emails could not be sent. Use a host that allows mail() if you need it.
+* Real book covers are loaded from Open Library by the visitor's browser (internet needed). Not every book has one;
+  then the designed cover (icon + title + author) is shown. You can also set a cover link per book (Edit Book).
+* Rules (3 books, 7-day loans, 2 renewals...) are at the top of includes/lib.php.
+* Passwords are stored hashed. 5 wrong passwords lock that account for 10 minutes.
+* Old data from the Java/Tomcat version is not copied over: this version starts with a new database
+  (install.php adds sample books if you tick the box).
+* Not in this version: email verification of accounts (it was only a profile reminder before).
+* Optional daily reminders: call  https://YOUR-SITE/cron.php?key=YOUR_CRON_KEY  once a day (set CRON_KEY in config.php).
+
+
+FILES
+-----
+index.php (login) register.php forgot.php reset.php home.php book.php dashboard.php my_books.php profile.php
+books.php book_form.php archived_books.php users.php user_form.php archived_users.php
+assign.php return.php activity.php report.php reminders.php cron.php install.php terms.php privacy.php
+includes/ (config.php and lib.php)    assets/ (css, js, images, book-covers)

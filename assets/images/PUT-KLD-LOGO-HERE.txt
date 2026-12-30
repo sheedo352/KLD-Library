@@ -1,0 +1,3 @@
+Save the KLD logo in this folder with the name:  kld-logo.png
+You can download it from: https://kld.edu.ph/images/kld/kldlogo.png
+(Until you add it, the system shows a book icon instead.)
